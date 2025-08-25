@@ -1,0 +1,23 @@
+## githubConfigUrl is the GitHub url for where you want to configure runners
+## ex: https://github.com/myorg/myrepo or https://github.com/myorg
+githubConfigUrl: "https://github.com/cloudhein/throttler"
+
+githubConfigSecret: pre-defined-secret
+
+## maxRunners is the max number of runners the autoscaling runner set will scale up to.
+maxRunners: 10
+
+## minRunners is the min number of idle runners. The target number of runners created will be
+## calculated as a sum of minRunners and the number of jobs assigned to the scale set.
+minRunners: 1
+
+# runnerGroup: "default"
+
+## name of the runner scale set to create.  Defaults to the helm release name
+runnerScaleSetName: "runner-scaleset-01"
+
+spec:
+    containers:
+      - name: runner
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["/home/runner/run.sh"]
